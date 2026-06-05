@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Morning Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      background-color: #eef2f8;
+      background-image:
+        radial-gradient(ellipse at 15% 10%, rgba(99, 155, 230, 0.18) 0%, transparent 50%),
+        radial-gradient(ellipse at 85% 90%, rgba(139, 92, 246, 0.10) 0%, transparent 50%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Crect width='6' height='6' fill='%23eef2f8'/%3E%3Ccircle cx='1' cy='1' r='0.7' fill='%23d0daea' fill-opacity='0.6'/%3E%3C/svg%3E");
+      color: #1a2640;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 40px 96px;
+    }
+
+    /* ── Header banner ────────────────────────────── */
+    .header-banner {
+      background: linear-gradient(135deg, #0d1f42 0%, #1a3a72 50%, #2356a8 100%);
+      border-radius: 0 0 24px 24px;
+      padding: 48px 40px 44px;
+      text-align: center;
+      margin: 0 -40px 52px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 30% 50%, rgba(99, 180, 255, 0.15) 0%, transparent 60%),
+        radial-gradient(ellipse at 75% 20%, rgba(160, 120, 255, 0.10) 0%, transparent 50%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Crect width='8' height='8' fill='none'/%3E%3Ccircle cx='1' cy='1' r='0.8' fill='%23ffffff' fill-opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    .header-banner .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(160, 200, 255, 0.85);
+      margin-bottom: 12px;
+      position: relative;
+    }
+
+    .header-banner .date {
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+      position: relative;
+    }
+
+    /* ── Section label ────────────────────────────── */
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #5a80c0;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, #c8d8ee, transparent);
+    }
+
+    /* ── Divider ──────────────────────────────────── */
+    .divider {
+      border: none;
+      margin: 44px 0;
+    }
+
+    /* ── Quote ────────────────────────────────────── */
+    .quote-card {
+      background: linear-gradient(135deg, #f0f6ff 0%, #e8f0fb 100%);
+      border-left: 4px solid #3b7dd8;
+      border-radius: 0 14px 14px 0;
+      padding: 28px 32px;
+      box-shadow: 0 2px 16px rgba(30, 70, 140, 0.09);
+      position: relative;
+    }
+
+    .quote-card::before {
+      content: '\201C';
+      position: absolute;
+      top: 10px;
+      right: 24px;
+      font-size: 5rem;
+      font-weight: 800;
+      color: rgba(59, 125, 216, 0.10);
+      line-height: 1;
+      font-style: normal;
+    }
+
+    .quote-text {
+      font-size: 1.1rem;
+      font-style: italic;
+      font-weight: 500;
+      color: #1e3560;
+      line-height: 1.75;
+      margin-bottom: 14px;
+    }
+
+    .quote-author {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #5a80c0;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* ── Priorities ───────────────────────────────── */
+    .priorities-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .priority-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 14px 20px;
+      box-shadow: 0 1px 6px rgba(30, 60, 120, 0.07);
+      transition: box-shadow 0.2s ease;
+    }
+
+    .priority-row:focus-within {
+      box-shadow: 0 2px 14px rgba(59, 125, 216, 0.16);
+    }
+
+    .priority-num {
+      font-size: 1rem;
+      font-weight: 800;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #fff;
+    }
+
+    .priority-row:nth-child(1) .priority-num { background: #2356a8; }
+    .priority-row:nth-child(2) .priority-num { background: #3b7dd8; }
+    .priority-row:nth-child(3) .priority-num { background: #7aaee8; }
+
+    .priority-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.97rem;
+      font-weight: 500;
+      color: #1a2640;
+      outline: none;
+    }
+
+    .priority-input::placeholder {
+      color: #b4c4da;
+      font-weight: 400;
+    }
+
+    .clear-wrap {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 16px;
+    }
+
+    .clear-btn {
+      background: none;
+      border: 1.5px solid #c8d8ee;
+      border-radius: 100px;
+      padding: 6px 18px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #8faacf;
+      cursor: pointer;
+      letter-spacing: 0.05em;
+      transition: all 0.18s ease;
+    }
+
+    .clear-btn:hover {
+      border-color: #3b7dd8;
+      color: #2356a8;
+    }
+
+    /* ── Quick Launch ──────────────────────────────── */
+    .launch-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .launch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      border-radius: 100px;
+      padding: 12px 22px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      border: none;
+    }
+
+    /* Each button gets its own color */
+    .launch-btn:nth-child(1) { background: #ddeaff; color: #1a3a72; }
+    .launch-btn:nth-child(2) { background: #ffe8e8; color: #7a1a1a; }
+    .launch-btn:nth-child(3) { background: #e4f4e8; color: #1a5230; }
+    .launch-btn:nth-child(4) { background: #fff6dd; color: #5a3a00; }
+    .launch-btn:nth-child(5) { background: #f0e8ff; color: #3a1a70; }
+    .launch-btn:nth-child(6) { background: #e0f7fa; color: #00474f; }
+
+    .launch-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.13);
+      filter: brightness(0.96);
+    }
+
+    .launch-btn .btn-icon {
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header-banner">
+    <div class="eyebrow">Good morning, Kathleen</div>
+    <div class="date" id="date-display"></div>
+  </div>
+
+  <div class="container">
+
+    <!-- Quote -->
+    <section>
+      <div class="section-label">Today's Thought</div>
+      <div class="quote-card">
+        <div class="quote-text" id="quote-text"></div>
+        <div class="quote-author" id="quote-author"></div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Priorities -->
+    <section>
+      <div class="section-label">Top 3 Priorities Today</div>
+      <div class="priorities-list">
+        <div class="priority-row">
+          <span class="priority-num">1</span>
+          <input class="priority-input" id="p1" type="text" placeholder="What matters most today?" maxlength="140">
+        </div>
+        <div class="priority-row">
+          <span class="priority-num">2</span>
+          <input class="priority-input" id="p2" type="text" placeholder="Second priority..." maxlength="140">
+        </div>
+        <div class="priority-row">
+          <span class="priority-num">3</span>
+          <input class="priority-input" id="p3" type="text" placeholder="Third priority..." maxlength="140">
+        </div>
+      </div>
+      <div class="clear-wrap">
+        <button class="clear-btn" onclick="clearPriorities()">Clear all</button>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Quick Launch -->
+    <section>
+      <div class="section-label">Quick Launch</div>
+      <div class="launch-row" id="launch-row"></div>
+    </section>
+
+  </div>
+
+  <script>
+    // ── Date display ──────────────────────────────────────────────────────────
+    const now = new Date();
+    document.getElementById('date-display').textContent = now.toLocaleDateString('en-US', {
+      weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+    });
+
+    // ── Quotes ────────────────────────────────────────────────────────────────
+    const quotes = [
+      { text: "The secret of getting ahead is getting started.", author: "Mark Twain" },
+      { text: "The key is not to prioritize what is on your schedule, but to schedule your priorities.", author: "Stephen R. Covey" },
+      { text: "Either you run the day, or the day runs you.", author: "Jim Rohn" },
+      { text: "Do the hard jobs first. The easy jobs will take care of themselves.", author: "Dale Carnegie" },
+      { text: "Plans are nothing; planning is everything.", author: "Dwight D. Eisenhower" },
+      { text: "Simplicity is the ultimate sophistication.", author: "Leonardo da Vinci" },
+      { text: "Focus is a matter of deciding what things you are not going to do.", author: "John Carmack" },
+      { text: "What you do today can improve all your tomorrows.", author: "Ralph Marston" },
+      { text: "We cannot become what we want to be by remaining what we are.", author: "Max DePree" },
+      { text: "The way to get started is to quit talking and begin doing.", author: "Walt Disney" },
+      { text: "It is not enough to be busy. So too are the ants. The question is: what are we busy about?", author: "Henry David Thoreau" },
+      { text: "You don't have to be great to start, but you have to start to be great.", author: "Zig Ziglar" },
+      { text: "Productivity is never an accident. It is always the result of a commitment to excellence.", author: "Paul J. Meyer" },
+      { text: "The successful warrior is the average person with laser-like focus.", author: "Bruce Lee" },
+      { text: "One of the best pieces of advice I ever got was to go slow in order to go fast.", author: "Monty Roberts" },
+    ];
+
+    const dayIndex = Math.floor(now.getTime() / 86400000) % quotes.length;
+    const q = quotes[dayIndex];
+    document.getElementById('quote-text').textContent = '“' + q.text + '”';
+    document.getElementById('quote-author').textContent = q.author;
+
+    // ── Priorities with localStorage ──────────────────────────────────────────
+    const priorityIds = ['p1', 'p2', 'p3'];
+
+    priorityIds.forEach(id => {
+      const input = document.getElementById(id);
+      const saved = localStorage.getItem('dashboard_' + id);
+      if (saved) input.value = saved;
+      input.addEventListener('input', () => {
+        localStorage.setItem('dashboard_' + id, input.value);
+      });
+    });
+
+    function clearPriorities() {
+      priorityIds.forEach(id => {
+        document.getElementById(id).value = '';
+        localStorage.removeItem('dashboard_' + id);
+      });
+    }
+
+    // ── Quick Launch buttons ──────────────────────────────────────────────────
+    // To add more: copy an entry and add it to the array below.
+    const links = [
+      { icon: '📧', label: 'Outlook',         url: 'https://outlook.office.com' },
+      { icon: '✉️', label: 'Gmail',           url: 'https://mail.google.com' },
+      { icon: '📅', label: 'Google Calendar', url: 'https://calendar.google.com' },
+      { icon: '📁', label: 'Google Drive',    url: 'https://drive.google.com' },
+    ];
+
+    const row = document.getElementById('launch-row');
+    links.forEach(({ icon, label, url }) => {
+      const a = document.createElement('a');
+      a.href = url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.className = 'launch-btn';
+      a.innerHTML = `<span class="btn-icon">${icon}</span><span>${label}</span>`;
+      row.appendChild(a);
+    });
+  </script>
+</body>
+</html>
